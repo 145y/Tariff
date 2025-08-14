@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关税政策解析 | 特朗普政府的逻辑与全球实践</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 引入Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 配置Tailwind自定义颜色和字体 -->
+     <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-blue': '#0F172A',
+                        'graphite': '#1E293B',
+                        'silver': '#F8FAFC',
+                        'ice-blue': '#60A5FA',
+                        'ice-blue-light': '#94A3B8',
+                        'accent-red': '#F87171'
+                    },
+                    fontFamily: {
+                        'optima': ['华文中宋', 'sans-serif'],
+                        'fangzheng':['方正小标宋简体'],
+                        'times': ['Times New Roman', 'serif']
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .bg-gradient-tech {
+                background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            }
+            .timeline-line {
+                @apply absolute left-5 top-0 bottom-0 w-0.5 bg-gray-600;
+            }
+            .timeline-dot {
+                @apply absolute left-5 w-3 h-3 rounded-full -ml-[6px] bg-ice-blue border-2 border-graphite;
+            }
+            .transition-transform-opacity {
+                transition-property: transform, opacity;
+            }
+        }
+    </style>
+    <style>
+        /* 基础动画定义 */
+        @keyframes flow {
+            0% { stroke-dashoffset: 1000; }
+            100% { stroke-dashoffset: 0; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .flow-animation {
+            animation: flow 20s linear infinite;
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* 轨迹线条样式 */
+        .trade-path {
+            stroke: #94A3B8;
+            stroke-width: 1.5;
+            fill: none;
+            stroke-dasharray: 10;
+            opacity: 0.7;
+        }
+        
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1E293B;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #60A5FA;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3B82F6;
+        }
+        
+        /* 自定义滚动进度条 */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #60A5FA, #F87171);
+            z-index: 50;
+            width: 0%;
+        }
+
+        /* 全局字体设置 */
+        body {
+            font-family: 'Optima', 'Times New Roman', sans-serif;
+        }
+        
+        /* 英文文本专用样式 */
+        .english-text {
+            font-family: 'Times New Roman', serif;
+        }
+    </style>
+</head>
+<body class="bg-deep-blue text-silver font-sans overflow-x-hidden">
+    <!-- 滚动进度条 -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- 导航栏 -->
+    <nav class="fixed w-full bg-deep-blue/80 backdrop-blur-md z-40 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-balance-scale text-ice-blue text-2xl"></i>
+                <span class="text-xl font-optima">关税政策解析</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#intro" class="hover:text-ice-blue transition-colors font-optima">首页</a>
+                <a href="#part1" class="hover:text-ice-blue transition-colors font-optima">关税工具</a>
+                <a href="#part2" class=" hover:text-ice-blue transition-colors font-optima">政策展开</a>
+                <a href="#part3" class=" hover:text-ice-blue transition-colors font-optima">深层解读</a>
+                <a href="#part4" class="hover:text-ice-blue transition-colors font-optima">结语</a>
+                
+            </div>
+            <button class="md:hidden text-2xl" id="menuToggle">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden bg-graphite/95 backdrop-blur-md absolute w-full" id="mobileMenu">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#intro" class="py-2 hover:text-ice-blue transition-colors">首页</a>
+                <a href="#part1" class="py-2 hover:text-ice-blue transition-colors">关税工具</a>
+                <a href="#part2" class="py-2 hover:text-ice-blue transition-colors">政策展开</a>
+                <a href="#part3" class="py-2 hover:text-ice-blue transition-colors">深层解读</a>
+                <a href="#part4" class="py-2 hover:text-ice-blue transition-colors">结语</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页引导区 -->
+    <section id="intro" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- 背景几何轨迹 -->
+        <div class="absolute inset-0 z-0" id="tradePaths"></div>
+        
+        <!-- 内容 -->
+        <div class="container mx-auto px-4 z-10 pt-20">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-fangzheng mb-6 leading-tight text-shadow">
+                    关税即国策？<span class="text-accent-red"></span>
+                </h1>
+<h1 class="text-[clamp(2rem,5vw,3.5rem)]  mb-6 leading-tight font-fangzheng text-shadow">
+                    特朗普<span class="text-accent-red">2.0时代的关税</span>外交实践
+                </h1>
+
+
+
+                
+                <p class="text-[clamp(0.8rem,0.9vw,1.1rem)] mb-8 text-ice-blue-light leading-relaxed font-times   italic">
+    "For decades, our country has been looted, pillaged, raped and plundered by nations near and far, both friend and foe alike"
+    <br>——特朗普在2025年"解放日"关税仪式上的发言
+</p>
+                
+                <div class="grid md:grid-cols-3 gap-6 mt-12">
+                    <!-- 场景卡片1 -->
+                    <div class="bg-graphite/60 backdrop-blur-sm p-6 rounded-lg border border-ice-blue/20 hover:border-ice-blue transition-all duration-300 transform hover:-translate-y-1 cursor-pointer scene-card" data-info="新能源汽车电池关税导致制造成本上升，最终传导至终端售价上涨约15-20%。">
+                        <div class="text-ice-blue text-4xl mb-4">
+                            <i class="fa fa-car"></i>
+                        </div>
+                        <h3 class="text-xl font-optima mb-2 ">电动汽车涨价</h3>
+                        <p class="text-ice-blue-light font-optima">电池进口关税推高制造成本，消费者买单</p>
+                    </div>
+                    
+                    <!-- 场景卡片2 -->
+                    <div class="bg-graphite/60 backdrop-blur-sm p-6 rounded-lg border border-ice-blue/20 hover:border-ice-blue transition-all duration-300 transform hover:-translate-y-1 cursor-pointer scene-card" data-info="二手车价格受进口限制和关税影响，2025年平均价格上涨8.7%，部分车型涨幅超过15%。">
+                        <div class="text-ice-blue text-4xl mb-4">
+                            <i class="fa fa-truck"></i>
+                        </div>
+                        <h3 class="text-xl font-optima mb-2">二手车市场波动</h3>
+                        <p class="text-ice-blue-light font-optima">进口限制与关税双重作用下价格攀升</p>
+                    </div>
+                    
+                    <!-- 场景卡片3 -->
+                    <div class="bg-graphite/60 backdrop-blur-sm p-6 rounded-lg border border-ice-blue/20 hover:border-ice-blue transition-all duration-300 transform hover:-translate-y-1 cursor-pointer scene-card" data-info="半导体关税导致电子设备产业链成本上升，智能手机、电脑等产品价格平均上涨10-12%。">
+                        <div class="text-ice-blue text-4xl mb-4">
+                            <i class="fa fa-microchip"></i>
+                        </div>
+                        <h3 class="text-xl font-optima mb-2">电子产品成本增加</h3>
+                        <p class="text-ice-blue-light font-optima">半导体关税引发连锁反应</p>
+                    </div>
+                </div>
+                
+                <div class="mt-16">
+                    <a href="#part1" class="inline-flex font-optima items-center justify-center px-8 py-3 border border-ice-blue text-ice-blue rounded-full hover:bg-ice-blue hover:text-deep-blue transition-all duration-300">
+                        开始探索 <i class="fa fa-arrow-down ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+       
+<!-- 引言部分 -->
+        <!-- 场景说明弹窗 -->
+        <div class="fixed inset-0 bg-deep-blue/80 backdrop-blur-md z-50 flex items-center justify-center hidden" id="sceneModal">
+            <div class="bg-graphite p-8 rounded-lg max-w-lg w-full mx-4 border border-ice-blue/30">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold" id="modalTitle"></h3>
+                    <button id="closeModal" class="text-ice-blue-light hover:text-silver">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                <p class="text-ice-blue-light" id="modalContent"></p>
+                <div class="mt-6 text-right">
+                    <button id="confirmModal" class="px-4 py-2 bg-ice-blue text-deep-blue rounded hover:bg-ice-blue/80 transition-colors">
+                        了解更多
+                    </button>
+                  
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 px-4 max-w-6xl mx-auto my-12">
+    <div class="bg-graphite/60 p-4 rounded-lg border border-ice-blue/20">
+       <iframe src='https://public.flourish.studio/story/3264789/embed' class='flourish-embed-iframe' 
+        frameborder='0' scrolling='no' style='width:100%;height:600px;' 
+        sandbox='allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation'></iframe>
+
+</div>
+    
+    <div class="bg-graphite/60 p-4 rounded-lg border border-ice-blue/20">
+        <iframe src='https://public.flourish.studio/visualisation/24666683/embed' class='flourish-embed-iframe' 
+        frameborder='0' scrolling='no' style='width:100%;height:600px;' 
+        sandbox='allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation'></iframe>
+    </div>
+</div>
+                    
+                    
+   
+    <!-- 第一部分：关税工具的再定义 -->
+    <section id="part1" class="py-20 relative bg-gradient-tech">
+        <div class="container mx-auto px-4">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-fangzheng mb-4">第一部分：关税工具的再定义</h2>
+                    <p class="text-ice-blue-light max-w-3xl mx-auto font-optima text-ms italic">特朗普政府的分类、逻辑与外交构想</p>
+                </div>
+                
+                <!-- 2.1 关税概念与历史源流 -->
+                <div class="mb-20 scroll-mt-24" id="section2-1">
+                    <h3 class="text-[clamp(1.5rem,3vw,2rem)] font-fangzheng mb-8 text-ice-blue">关税概念与历史源流</h3>
+                    
+                    <div class="bg-graphite/40 backdrop-blur-sm p-6 rounded-lg mb-10 border border-ice-blue/10">
+                        <p class="mb-4 font-optima">关税是指商品进口时，当地政府利用进口商对商品课征的税金。（来源维基百科）关税是政府收入的来源之一，也常被用作保护本国产业或施压他国的政策工具。</p>
+                        <p class="font-optima">追溯历史，关税并非现代产物。早在中世纪时期已有商路关卡和城墙关税，古希腊、罗马亦有沿海港口征税记录。从财政工具到地缘博弈筹码，关税的角色超越了"收税"本身。</p>
+                    </div>
+                    
+                    <!-- 可视化时间轴 -->
+                    <div class="relative pl-16 ml-4">
+                        <!-- 时间轴中心线 -->
+                        <div class="timeline-line"></div>
+                        
+                        <!-- 时间轴节点1 -->
+                        <div class="mb-12 relative timeline-item">
+                            <div class="timeline-dot top-1"></div>
+                            <div class="bg-graphite/60 p-5 rounded-lg border border-ice-blue/20 hover:border-ice-blue transition-all duration-300">
+                                <h4 class="text-xl font-fangzheng mb-2">中世纪时期</h4>
+                                <p class="text-ice-blue-light font-optima">商路关卡和城墙关税的出现，主要用于增加城邦收入和控制贸易流动。</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 时间轴节点2 -->
+                        <div class="mb-12 relative timeline-item">
+                            <div class="timeline-dot top-1"></div>
+                            <div class="bg-graphite/60 p-5 rounded-lg border border-ice-blue/20 hover:border-ice-blue transition-all duration-300">
+                                <h4 class="text-xl font-fangzheng mb-2">17—18世纪：重商主义时期</h4>
+                                <p class="text-ice-blue-light font-optima">欧洲列强纷纷利用高关税维护贸易顺差，保护本国产业。</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 时间轴节点3 -->
+                        <div class="mb-12 relative timeline-item">
+                            <div class="timeline-dot top-1"></div>
+                            <div class="bg-graphite/60 p-5 rounded-lg border border-ice-blue/20 hover:border-ice-blue transition-all duration-300">
+                                <h4 class="text-xl font-fangzheng mb-2">18世纪末：亚当·斯密倡导自由贸易</h4>
+                                <p class="text-ice-blue-light font-optima">推动英国废除谷物法，主张减少贸易壁垒，促进全球经济效率。</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 时间轴节点4 -->
+                        <div class="mb-12 relative timeline-item">
+                            <div class="timeline-dot top-1"></div>
+                            <div class="bg-graphite/60 p-5 rounded-lg border border-ice-blue/20 hover:border-ice-blue transition-all duration-300">
+                                <h4 class="text-xl font-fangzheng mb-2">1789年：美国关税法</h4>
+                                <p class="text-ice-blue-light font-optima">美国刚建国时通过提高进口商品税率来保护新生制造业。</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 时间轴节点5 -->
+                        <div class="relative timeline-item">
+                            <div class="timeline-dot top-1"></div>
+                            <div class="bg-graphite/60 p-5 rounded-lg border border-ice-blue/20 hover:border-ice-blue transition-all duration-300 timeline-node" data-info="1930年通过的斯穆特-霍利关税法将美国平均关税提高到59%，引发全球贸易报复，被广泛认为加剧了大萧条。">
+                                <h4 class="text-xl font-fangzheng mb-2">20世纪30年代：斯穆特-霍利关税法</h4>
+                                <p class="text-ice-blue-light font-optima">因提高关税引发贸易报复，被认为加剧了全球经济大萧条。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+     <div class="scroll-mt-24" id="section2-2">
+    <!-- 标题左对齐，移除默认可能存在的居中样式 -->
+    <h3 class="text-[clamp(1.5rem,3vw,2rem)] font-fangzheng mb-8 text-ice-blue text-left">美国关税的目的与意图</h3>
+    
+    <!-- 段落文本强制左对齐，移除默认缩进 -->
+    <p class="mb-8 text-left pl-0 font-optima">
+        在传统的全球经济秩序中，"关税"曾是一个枯燥的财税名词。但在特朗普的语言中，它却成为最响亮的选举口号、最直接的外交表达。自他2017年首次上任以来，美国对外加征关税的频率、覆盖范围与象征效应持续扩大，关税政策从财政部门的"工具箱"，升格为白宫战略的"扩音器"。
+    </p>           
+<!-- 美国政府关税工具三大基本目的 -->
+<div class="mb-16">
+    <h4 class="text-xl font-fangzheng mb-6">美国政府对关税工具的三种基本目的</h4>
+    
+    <div class="space-y-6">
+        <!-- 目的一：暂时性拉高拉高关税收入 -->
+        <div class="bg-graphite/40 p-6 rounded-lg border border-ice-blue/10 hover:border-ice-blue transition-all duration-300">
+            <div class="flex items-start">
+                <div class="w-10 h-10 rounded-full bg-ice-blue flex items-center justify-center flex-shrink-0 mt-1">
+                    <span class="font-bold">1</span>
+                </div>
+                <div class="ml-4">
+                    <h5 class="font-fangzheng text-lg mb-3">暂时性拉高关税收入</h5>
+                    <p class="text-ice-blue-light font-optima mb-3">
+                        关税为政府财政收入的重要来源，其首要功能是为国库注入资金，是一种"短平快"的财政手段。作为中央政府税源之一，美国2023年关税收入达880亿美元，占联邦财政税收结构中的重要一环。
+                    </p>
+                    <p class="text-ice-blue-light font-optima mb-3">
+                        美国每年进口商品总额庞大，小幅度上调关税也可带来数十亿美元的额外收入。
+                    </p>
+                    <p class="text-ice-blue-light font-optima">
+                        截至2024财年末，美国联邦政府债务总额约为36.2万亿美元，债台高筑，关税收入能使其稍缓债务困境。
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 目的二：保护本土产业 -->
+        <div class="bg-graphite/40 p-6 rounded-lg border border-ice-blue/10 hover:border-ice-blue transition-all duration-300">
+            <div class="flex items-start">
+                <div class="w-10 h-10 rounded-full bg-ice-blue-light flex items-center justify-center flex-shrink-0 mt-1">
+                    <span class="font-bold">2</span>
+                </div>
+                <div class="ml-4">
+                    <h5 class="font-fangzheng text-lg mb-3">保护本土产业</h5>
+                    <p class="text-ice-blue-light mb-3 font-optima">
+                        通过提高进口产品成本，维护本国制造业竞争力，例如钢铁、汽车等行业。人为抬高进口商品价格后，国内同类产品将在成本上更具优势，从而保护本土企业的市场份额与生存空间。
+                    </p>
+                    <p class="text-ice-blue-light font-optima">
+                        中国供应全球约70%的天然石墨及95%的电池级石墨精炼产能，而美国59%的天然石墨和68%的人造石墨依赖中国进口，为迫使美下游企业转向本国供应商，2025年7月，特朗普政府对华石墨加征93.5%反倾销税，意图保护本国石墨相关产业。
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 目的三：基于经济地位威胁谈判 -->
+        <div class="bg-graphite/40 p-6 rounded-lg border border-ice-blue/10 hover:border-ice-blue transition-all duration-300">
+            <div class="flex items-start">
+                <div class="w-10 h-10 rounded-full bg-accent-red flex items-center justify-center flex-shrink-0 mt-1">
+                    <span class="font-bold">3</span>
+                </div>
+                <div class="ml-4">
+                    <h5 class="font-fangzheng text-lg mb-3">基于经济地位威胁谈判</h5>
+                    <p class="text-ice-blue-light font-optima mb-3">
+                        当一国针对性地对某一国家某一产品或多个产品加征关税，能够在短时间内制造压力，对目标国政府和企业产生实质影响。若对方在市场准入、知识产权保护等方面不作出让步，就会面临更高关税。
+                    </p>
+                    <p class="text-ice-blue-light font-optima">
+                        特朗普政府对华采取的301关税、232关税等，就是典型的以高额附加关税迫使中国开启谈判桌的做法。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+                
+                
+                    
+                    <!-- 动态图表2：三类关税意图 -->
+                    <div>
+                        <h4 class="text-xl font-fangzheng mb-6">三类关税工具意图</h4>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <!-- 谈判意图 -->
+                            <div class="bg-graphite/60 backdrop-blur-sm rounded-lg overflow-hidden border border-ice-blue/20 hover:border-ice-blue transition-all duration-300 transform hover:-translate-y-1">
+                                <div class="p-1 bg-ice-blue"></div>
+                                <div class="p-6">
+                                    <div class="text-ice-blue text-3xl mb-4">
+                                        <i class="fa fa-handshake-o"></i>
+                                    </div>
+                                    <h5 class="text-xl font-fangzheng mb-3">谈判意图</h5>
+                                    <p class="text-ice-blue-light mb-4 font-optima">核心逻辑是用"对等"名义获取谈判主动权，是"以税率对税率"的镜像报复。当特朗普政府认定某国对美国商品征收“不公平税率”时，便对等加征相同幅度的关税。</p>
+                                    <div class="bg-deep-blue/50 p-4 rounded text-sm">
+                                        <p class="font-medium mb-1 font-optima">案例：</p>
+                                        <p class="font-optima">2025年3月对欧盟电动汽车实施25%关税，直接回应欧盟对美国燃油车征收的同等税率。</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 压迫意图 -->
+                            <div class="bg-graphite/60 backdrop-blur-sm rounded-lg overflow-hidden border border-ice-blue/20 hover:border-accent-red transition-all duration-300 transform hover:-translate-y-1">
+                                <div class="p-1 bg-accent-red"></div>
+                                <div class="p-6">
+                                    <div class="text-accent-red text-3xl mb-4">
+                                        <i class="fa fa-gavel"></i>
+                                    </div>
+                                    <h5 class="text-xl font-fangzheng mb-3">压迫意图</h5>
+                                    <p class="text-ice-blue-light font-optima mb-4">威力源于单边制裁逻辑。援引《301条款》或"国家安全"名义，实施远超贸易补偿范畴的打击。压迫性质的关税是以关税做武器，遏制战略对手，实施产业阻断与资本脱钩。</p>
+                                    <div class="bg-deep-blue/50 p-4 rounded text-sm">
+                                        <p class="font-medium mb-1 font-optima">案例：</p>
+                                        <p class="font-optima">2025年4月对中国半导体产品加征60%关税，旨在扼制中国科技产业升级。</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 象征意图 -->
+                            <div class="bg-graphite/60 backdrop-blur-sm rounded-lg overflow-hidden border border-ice-blue/20 hover:border-ice-blue transition-all duration-300 transform hover:-translate-y-1">
+                                <div class="p-1 bg-ice-blue-light"></div>
+                                <div class="p-6">
+                                    <div class="text-ice-blue-light text-3xl mb-4">
+                                        <i class="fa fa-flag"></i>
+                                    </div>
+                                    <h5 class="text-xl font-fangzheng mb-3">象征意图</h5>
+                                    <p class="text-ice-blue-light font-optima mb-4">将关税转化为国家意志表达，构建总统威望与强人叙事。其政治功能超越了经济边界，形成年度性的仪式化事件，强化总统个人政治形象与“美国优先”的国家叙事。</p>
+                                    <div class="bg-deep-blue/50 p-4 rounded text-sm">
+                                        <p class="font-medium mb-1 font-optima">案例：</p>
+                                        <p class="font-optima">2025年特朗普第二任期选择在解放日推行全球“对等关税”，此类举措不针对特定贸易争端，而意在构建国家主权意志的象征性表达。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 关税工具的新特征 -->
+                        <div class="mt-12 grid md:grid-cols-3 gap-6">
+                            <div class="bg-graphite/40 p-5 rounded-lg border border-ice-blue/10">
+                                <h5 class="font-fangzheng text-lg mb-3">工具政治化</h5>
+                                <p class="text-ice-blue-light font-optima">关税具备了超出经济学逻辑的象征性，从财政工具变成战略武器。</p>
+                            </div>
+                            
+                            <div class="bg-graphite/40 p-5 rounded-lg border border-ice-blue/10">
+                                <h5 class="font-fangzheng text-lg mb-3">外交程序非制度化</h5>
+                                <p class="text-ice-blue-light font-optima">美国政府已抛弃基于多边规则的贸易程序，转向单边行动，弱化了WTO机制,贸易决策权更多集中于总统的个人裁量。</p>
+                            </div>
+                            
+                            <div class="bg-graphite/40 p-5 rounded-lg border border-ice-blue/10">
+                                <h5 class="font-fangzheng text-lg mb-3">权力表演化</h5>
+                                <p class="text-ice-blue-light font-optima">特朗普将关税政策塑造为一种服务于选举的政治话语和民意符号,使关税成为其“强人”外交形象的关键表达工具。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第二部分：关税政策的全球展开 -->
+    <section id="part2" class="py-20 relative bg-deep-blue">
+        <!-- 背景装饰 -->
+        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-graphite to-transparent"></div>
+        
+        <div class="container mx-auto px-4">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-fangzheng mb-4">第二部分：美国政府关税政策的全球展开</h2>
+                    <p class="text-ice-blue-light max-w-3xl mx-auto font-optima text-sm italic">"对邻为交换者，对盟为试探者，对敌为压制者，对边为放弃者。这正是试图重夺单边霸权的新政府的差异化实践逻辑。"</p>
+                </div>
+                
+                <!-- 北美（美加墨） -->
+                <div class="mb-20 scroll-mt-24" id="northAmerica">
+    <h3 class="text-[clamp(1.5rem,3vw,2rem)] font-fangzheng mb-6 text-ice-blue">北美（美加墨）</h3>
+    
+    <div class="bg-graphite/40 backdrop-blur-sm p-6 rounded-lg mb-8 border border-ice-blue/10">
+        <p class="mb-4 font-optima">2025年特朗普重返白宫后，美国对北美自贸区实施了一系列调整性关税政策，核心指向是通过提高钢铁、铝等关键材料的进口成本，以"保护本土制造业"为由启动新的谈判周期。</p>
+        <p class="font-optima">年初在25%的钢铝关税背景下，加拿大和墨西哥的关键出口品（如原油、汽车零部件）成为美国重新分配产业结构的政策杠杆。</p>
+    </div>
+    
+    <!-- 嵌入的时间线 - 已调整 -->
+    <div class="timeline-container mb-8">
+        <iframe src="https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=v2%3A2PACX-1vS-28MMyETltokgD9Sc8GBjE9XOwoIdG9IgLbewyA5kd6WXNRqJkzjn9f1karanPnTbfmExdR7qCwFH&font=Default&lang=zh-cn&initial_zoom=2&width=100%25&height=650" 
+                width="100%" height="650" frameborder="0" class="rounded-lg border border-ice-blue/20 bg-transparent"></iframe>
+    </div>
+              
+                    <!-- 关键影响 -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-graphite/40 p-5 rounded-lg border border-ice-blue/10">
+                            <h5 class="font-fangzheng text-lg mb-3 flex items-center">
+                                <i class="fa fa-arrow-right text-ice-blue mr-2 "></i>
+                                加拿大能源让步
+                            </h5>
+                            <p class="text-ice-blue-light font-optima">为换取关税豁免，加拿大在能源出口谈判中作出重大让步，允许美国企业更自由地进入其能源市场。</p>
+                        </div>
+                        
+                        <div class="bg-graphite/40 p-5 rounded-lg border border-ice-blue/10">
+                            <h5 class="font-fangzheng text-lg mb-3 flex items-center">
+                                <i class="fa fa-arrow-right text-ice-blue mr-2"></i>
+                                墨西哥生产环节调整
+                            </h5>
+                            <p class="text-ice-blue-light font-optima">墨西哥调整部分生产环节以符合美国要求，特别是在汽车零部件生产方面，增加了北美本地含量比例。</p>
+                        </div>
+                        
+                        <div class="bg-graphite/40 p-5 rounded-lg border border-ice-blue/10 md:col-span-2">
+                            <h5 class="font-fangzheng text-lg mb-3 flex items-center">
+                                <i class="fa fa-arrow-right text-ice-blue mr-2"></i>
+                                USMCA框架下产业链重构
+                            </h5>
+                            <p class="text-ice-blue-light font-optima">美国在USMCA框架下切断三国与中国产业链的间接关联，实现"美国获利-盟友买单"的成本转嫁，通过收割加墨汽车制造业生产力来持续压低生产成本。北美自贸区就此沦为牢笼，这表面是关税战术的成功，实则是经济人质签下的城下之盟。</p>
+                        </div>
+                    </div>
+                </div>
+               
+                <!-- 欧洲（欧盟） -->
+                <div class="mb-20 scroll-mt-24" id="europe">
+    <h3 class="text-[clamp(1.5rem,3vw,2rem)] font-fangzheng mb-6 text-ice-blue">欧洲（欧盟）</h3>
+                    <div class="bg-graphite/40 backdrop-blur-sm p-6 rounded-lg mb-8 border border-ice-blue/10">
+                        <p class="mb-4 font-optima">相比之下，美国对欧盟的关税策略则是一种"威胁"，把关税作为政治威胁语言。俄乌冲突持续导致欧盟能源供应紧张，对美液化天然气进口需求骤增，2025 年，欧盟对美LNG的依赖度已达 45%。</p>
+                        <p class="font-optima">特朗普政府的意图很显见，通过将关税与能源、安全、数字主权等多议题绑定，强化美国在跨大西洋事务中的议程设置能力。</p>
+                    </div>
+                    
+                    <!-- 对抗关系流程图 -->
+                    <div class="bg-graphite/60 p-6 rounded-lg border border-ice-blue/20 mb-8">
+                        <h4 class="text-xl font-fangzheng mb-6">美欧关税对抗关系</h4>
+                        <div class="relative">
+                            <!-- 连接线 - 桌面版 -->
+                            <div class="hidden md:block absolute top-1/2 left-1/2 w-16 h-0.5 bg-ice-blue -translate-x-1/2 -translate-y-1/2"></div>
+                            <div class="hidden md:block absolute top-1/2 left-1/2 w-6 h-6 border-t-2 border-r-2 border-ice-blue transform rotate-45 -translate-x-1/2 -translate-y-1/2"></div>
+                            
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <!-- 美国威胁 -->
+                                <div class="bg-deep-blue/50 p-5 rounded-lg border-l-4 border-accent-red threat-node">
+                                    <h5 class="font-fangzheng text-lg mb-3 text-accent-red">美国威胁</h5>
+                                    <ul class="space-y-3 text-ice-blue-light ">
+                                        <li class="flex items-start">
+                                            <i class="fa fa-exclamation-circle text-accent-red mt-1 mr-2 "></i>
+                                            <span class="font-optima">三次公开威胁对欧盟汽车加征50%关税</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-exclamation-circle text-accent-red mt-1 mr-2 "></i>
+                                            <span class="font-optima">将关税与能源、安全议题绑定</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-exclamation-circle text-accent-red mt-1 mr-2 "></i>
+                                            <span class="font-optima">试图通过关税压力获取数字主权让步</span>
+                                        </li>
+                                    </ul>
+                                    <div class="mt-4 text-sm bg-accent-red/10 p-3 rounded">
+                                        <p class="font-optima"><span class="font-medium font-optima">政策状态：</span>威胁未正式实施，主要作为谈判筹码</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- 欧盟反制 -->
+                                <div class="bg-deep-blue/50 p-5 rounded-lg border-r-4 border-ice-blue eu-node">
+                                    <h5 class="font-fangzheng text-lg mb-3 text-ice-blue">欧盟反制</h5>
+                                    <ul class="space-y-3 text-ice-blue-light">
+                                        <li class="flex items-start">
+                                            <i class="fa fa-shield text-ice-blue mt-1 mr-2 font-optima"></i>
+                                            <span class="font-optima">发布千亿级贸易报复清单</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-shield text-ice-blue mt-1 mr-2 font-optima"></i>
+                                            <span class="font-optima">对美大型科技企业（如苹果公司）实施处罚</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-shield text-ice-blue mt-1 mr-2 font-optima"></i>
+                                            <span class="font-optima">通过《反胁迫工具法案》确立制度性应对机制</span>
+                                        </li>
+                                    </ul>
+                                    <div class="mt-4 text-sm bg-ice-blue/10 p-3 rounded font-optima">
+                                        <p class="font-optima"><span class="font-medium font-optima">效果：</span>美方关税威胁因欧盟反制而未能有效实施</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 嵌入的时间线 -->
+         <!-- 为欧盟添加一致的时间线容器 -->
+    <div class="timeline-container mb-8">
+        <!-- 这里放置欧盟的时间线iframe -->
+        <iframe src="https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=v2%3A2PACX-1vQIQ1HAtD5pY598HCP0dGursSFH8GUsot_vKhhqz3PiHbyF_Q9PvgGuTUIwxUNI1J4FXhlbS-2OD7Mv&font=Default&lang=zh-cn&initial_zoom=2&width=100%25&height=650" 
+                    width="100%" height="650" frameborder="0" class="rounded-lg border border-ice-blue/20 bg-transparent"></iframe>
+    </div>
+        
+                    <div class="bg-graphite/40 p-5 rounded-lg border border-ice-blue/10">
+                        <p class="mb-4 text-ice-blue-light font-optima">在持续的高压与对峙之后，双方在7月27日达成了阶段性协议，表面上以“避免全面贸易战”为目标达成妥协，并伴随大量欧盟对美投资与能源、防务采购承诺以换取降级威胁；但同时，美国对钢铝等金属类的高额关税并未立即全面撤销，仍作为后续谈判的杠杆存在，整体现状既有降温也保留了“警告”的施压机制。</p>
+                    
+                        <p class="text-ice-blue-light font-optima">美在欧盟地区的政策反复说明，当关税无法有效嵌入跨领域谈判（如能源、军事）时，其战略杠杆功能大打折扣。欧盟作为制度成熟的对等经济体，在面临贸易威慑时具备反制能力，使美方政策效力受限，暴露出其关税策略在面对联盟国家时的结构性局限。</p>
+                    </div>
+                </div>
+                
+                <!-- 中国 -->
+                <div class="scroll-mt-24" id="china">
+    <h3 class="text-[clamp(1.5rem,3vw,2rem)] font-fangzheng mb-6 text-ice-blue">中国</h3>
+
+                    
+                    <div class="bg-graphite/40 backdrop-blur-sm p-6 rounded-lg mb-8 font-optima border border-ice-blue/10">
+                        <p>2025 年中国半导体自给率提升至 30%，新能源产业全球份额突破 40%，对美国科技霸权构成了直接挑战。特朗普政府援引 "国家安全" 名义激活《301 条款》，对数千亿美元中国商品实施三轮加税，核心目标是精准打击半导体、光伏等战略产业供应链，通过关税封锁遏制中国技术升级，迫使中国在市场开放、技术脱钩等领域让步，维系美国在全球高科技产业链的垄断地位。</p>
+                    </div>
+                    
+                    <!-- 关键指标 -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                        <div class="bg-graphite/60 p-5 rounded-lg border border-ice-blue/20 text-center">
+                            <div class="text-ice-blue text-3xl mb-2 pulse-animation">
+                                <i class="fa fa-microchip"></i>
+                            </div>
+                            <h5 class="font-fangzheng mb-1">半导体自给率</h5>
+                            <p class="text-2xl font-optima text-ice-blue">30%</p>
+                            <p class="text-xs text-ice-blue-light mt-1 font-optima">2025年数据</p>
+                        </div>
+                        
+                        <div class="bg-graphite/60 p-5 rounded-lg border border-ice-blue/20 text-center">
+                            <div class="text-ice-blue text-3xl mb-2 pulse-animation">
+                                <i class="fa fa-bolt"></i>
+                            </div>
+                            <h5 class="font-fangzheng mb-1">新能源全球份额</h5>
+                            <p class="text-2xl font-optima text-ice-blue">40%</p>
+                            <p class="text-xs text-ice-blue-light mt-1 font-optima">2025年数据</p>
+                        </div>
+                        
+                        <div class="bg-graphite/60 p-5 rounded-lg border border-ice-blue/20 text-center">
+                            <div class="text-accent-red text-3xl mb-2 pulse-animation">
+                                <i class="fa fa-percent"></i>
+                            </div>
+                            <h5 class="font-fangzheng mb-1">半导体关税</h5>
+                            <p class="text-2xl font-optima text-accent-red">60%</p>
+                            <p class="text-xs text-ice-blue-light mt-1 font-optima">2025年加征税率</p>
+                        </div>
+                        
+                        <div class="bg-graphite/60 p-5 rounded-lg border border-ice-blue/20 text-center">
+                            <div class="text-accent-red text-3xl mb-2 pulse-animation">
+                                <i class="fa fa-cubes"></i>
+                            </div>
+                            <h5 class="font-fangzheng mb-1">石墨产品关税</h5>
+                            <p class="text-2xl font-optima text-accent-red">93.5%</p>
+                            <p class="text-xs text-ice-blue-light mt-1 font-optima">2025年加征税率</p>
+                        </div>
+                    </div>
+                    <!-- 为中国添加一致的时间线容器 -->
+    <div class="timeline-container mb-8">
+        <!-- 这里放置中国的时间线iframe -->
+        
+            <iframe src="https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=v2%3A2PACX-1vQ1rN8pzpFP5GuhFZOrvlQfkJ9_I4UJyhKuk547knN_uLm197WJFqazJUx3W5OJVdsLZgTKpyVbnop6&font=Default&lang=zh-cn&initial_zoom=2&width=100%25&height=650" 
+                width="100%" height="650" frameborder="0" class="rounded-lg border border-ice-blue/20 bg-transparent"></iframe>
+    </div>
+        <div class="bg-graphite/40 p-5 rounded-lg border border-ice-blue/10 mb-4">
+                        <p class="text-ice-blue-light mb-4 font-optima">美对华关税策略核心在于通过关税封锁形成"技术脱钩"态势，遏制中国产业链向上游突破。然而，这种压力策略未能如预期产生效果。中国通过反制征税、调整供应链与制度性政策回击，使得原本意图压制的关税策略转变为一场长期博弈格局。</p>
+                        <p class="text-ice-blue-light font-optima">从效果上看，美方未能显著减少贸易逆差，也未能大规模推动制造业回流。反而，中国以此为契机强化自主科技政策，加快"去美元化"与全球区域合作布局，以此打造脱钩背景下的经济维稳机制。中美之间的关税战逐步演化为技术、金融与规则层面的结构性竞争。</p>
+                    </div>           
+
+    
+    <!-- 第三部分：关税政策的全球展开 -->
+    <section id="part3" class="py-20 relative bg-deep-blue">
+        <!-- 背景装饰 -->
+        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-graphite to-transparent"></div>
+        
+        <div class="container mx-auto px-4">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-fangzheng mb-4">第三部分：赢家通吃？特朗普关税政策的深层解读</h2>
+                    <p class="text-ice-blue-light max-w-3xl mx-auto font-optima text-ms italic">"关税在特朗普政府手中已不只是经济工具，更是一种宣示、一种动员、一种撕裂。"</p>
+                </div>
+ 
+<div class="relative w-full h-[600px] overflow-hidden bg-deep-blue rounded-lg border border-ice-blue/20 ">
+    <!-- 进度指示器 -->
+    <div class="absolute top-6 left-1/2 transform -translate-x-1/2 z-30 flex space-x-3">
+        <div class="w-3 h-3 rounded-full bg-ice-blue indicator active" data-index="0"></div>
+        <div class="w-3 h-3 rounded-full bg-gray-600 indicator" data-index="1"></div>
+        <div class="w-3 h-3 rounded-full bg-gray-600 indicator" data-index="2"></div>
+    </div>
+    
+    <!-- 滑动容器 -->
+    <div class="flex h-full transition-transform duration-700 ease-in-out" id="sliderContainer">
+        <!-- 模块1：一种宣示 -->
+        <div class="min-w-full h-full p-8 md:p-12 relative">
+    <!-- 修改后的底部居中提示 -->
+    <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-ice-blue-light z-20">
+        <i class="fa fa-info-circle mr-2"></i>
+        <span class="font-optima">向右滑动查看更多</span>
+    </div>
+            
+            <h3 class="text-2xl md:text-3xl font-fangzheng mb-8 text-accent-red">一种宣示</h3>
+            
+            <div class="grid md:grid-cols-2 gap-8 h-[calc(100%-80px)]">
+                <div class="flex flex-col justify-center">
+                    <p class="mb-6 text-ice-blue-light leading-relaxed font-optima">
+                        特朗普在解放日的节点宣布进口关税方案，对超过180个国家普遍加征10%的"基础互惠关税"，并对欧盟等56个贸易顺差国家实施20%的额外关税，且威胁对部分国家开征高达50%的更高税率。
+                    </p>
+                    <p class="mb-6 text-ice-blue-light leading-relaxed font-optima">
+                        特朗普声称要以互惠关税规范进口，纠正导致美国年度商品贸易逆差持续存在巨额逆差的贸易行为，将出台关税政策包装为爱国行动和为了捍卫美国贸易主权的必要手段。
+                    </p>
+                    <p class="text-ice-blue-light leading-relaxed font-optima">
+                        美国政府将关税视为修正长期且巨大的贸易逆差的工具，也把关税塑造成了维护美国贸易主权和重塑国家独立意志的政治象征，向外界传达了关税等同于捍卫美国国家利益的意图。
+                    </p>
+                </div>
+                
+                <div class="relative bg-graphite/40 rounded-lg p-6 border border-ice-blue/20 flex flex-col justify-center">
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-ice-blue-light font-optima">基础互惠关税</span>
+                            <span class="text-xl  text-ice-blue font-optima">10%</span>
+                        </div>
+                        <div class="w-full bg-deep-blue rounded-full h-2.5">
+                            <div class="bg-ice-blue h-2.5 rounded-full" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-ice-blue-light font-optima">贸易顺差国家额外关税</span>
+                            <span class="text-xl font-optima text-ice-blue-light">20%</span>
+                        </div>
+                        <div class="w-full bg-deep-blue rounded-full h-2.5">
+                            <div class="bg-ice-blue-light h-2.5 rounded-full" style="width: 20%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-ice-blue-light font-optima">威胁最高关税</span>
+                            <span class="text-xl font-optima text-accent-red">50%</span>
+                        </div>
+                        <div class="w-full bg-deep-blue rounded-full h-2.5">
+                            <div class="bg-accent-red h-2.5 rounded-full" style="width: 50%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-ice-blue/10">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-ice-blue-light font-optima">涉及国家数量</p>
+                                <p class="text-3xl font-optima text-silver ">180+</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-ice-blue-light font-optima">贸易顺差国家</p>
+                                <p class="text-3xl font-optima text-silver">56</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 模块2：一种动员 -->
+        <div class="min-w-full h-full p-8 md:p-12 relative">
+            <h3 class="text-2xl md:text-3xl font-bold mb-8 text-accent-red font-optima">一种动员</h3>
+            
+            <div class="grid md:grid-cols-5 gap-8 h-[calc(100%-80px)]">
+                <div class="md:col-span-2 bg-graphite/40 rounded-lg p-6 border border-ice-blue/20 flex flex-col justify-center">
+                    <div class="text-center mb-6">
+                        <div class="inline-block p-4 bg-ice-blue/10 rounded-full mb-4">
+                            <i class="fa fa-user-circle text-5xl text-ice-blue"></i>
+                        </div>
+                        <h4 class="text-xl font-fangzheng">"关税人"</h4>
+                        <p class="text-ice-blue-light text-sm font-times">Tariff Man</p>
+                    </div>
+                    
+                    <div class="bg-deep-blue/50 p-4 rounded-lg italic text-ice-blue-light mb-6 font-optima">
+                        "让掠夺我们国家财富的人或国家为此付出代价"
+                        <p class="text-right mt-2 text-sm font-optima">— 特朗普，2018年</p>
+                    </div>
+                    
+                    <div class="bg-deep-blue/50 p-4 rounded-lg text-center">
+                        <p class="text-2xl font-fangzheng text-ice-blue mb-2">"让美国再次强大"</p>
+                        <p class="text-sm text-ice-blue-light font-optima">经典动员口号</p>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-3 flex flex-col justify-center">
+                    <div class="mb-8">
+                        <h4 class="text-xl font-fangzheng mb-4 text-ice-blue">动员策略</h4>
+                        <div class="space-y-4">
+                            <div class="bg-graphite/40 p-4 rounded-lg border-l-4 border-ice-blue">
+                                <p class="text-ice-blue-light font-optima">将美国塑造为受害者形象，引发公众共鸣</p>
+                            </div>
+                            <div class="bg-graphite/40 p-4 rounded-lg border-l-4 border-ice-blue">
+                                <p class="text-ice-blue-light font-optima">将贸易摩擦描绘做为沉默的大多数讨回公道的行动</p>
+                            </div>
+                            <div class="bg-graphite/40 p-4 rounded-lg border-l-4 border-ice-blue">
+                                <p class="text-ice-blue-light font-optima">通过重复口号强化身份认同，巩固支持者基础</p>
+                            </div>
+                            <div class="bg-graphite/40 p-4 rounded-lg border-l-4 border-ice-blue">
+                                <p class="text-ice-blue-light font-optima">引导公众支持政府政策、坚持美国意识形态</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-xl font-fangzheng mb-4 text-ice-blue">2025年关税战期间</h4>
+                        <p class="text-ice-blue-light leading-relaxed font-optima">
+                            特朗普再次扮演关税人角色，通过对外征收高额关税保护本国贸易。他持续运用民粹主义动员策略，将贸易政策转化为政治认同符号，强化自身政治基础。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 模块3：一种撕裂 -->
+        <div class="min-w-full h-full p-8 md:p-12 relative">
+            <h3 class="text-2xl md:text-3xl font-fangzheng mb-8 text-accent-red">一种撕裂</h3>
+            
+            <div class="h-[calc(100%-80px)]">
+                <div class="bg-graphite/40 rounded-lg p-6 border border-ice-blue/20 mb-8">
+                    <div class="flex flex-col md:flex-row justify-between items-center">
+                        <div>
+                            <p class="text-ice-blue-light mb-1 font-optima">2025年5月美国海关宣布的关税收入</p>
+                            <p class="text-4xl  text-ice-blue font-optima">230亿美元</p>
+                            <p class="text-sm text-ice-blue-light font-optima">创历史新高</p>
+                        </div>
+                        <div class="mt-4 md:mt-0 bg-deep-blue/50 px-4 py-2 rounded">
+                            <p class="text-ice-blue-light font-optima">"美国优先"政策的阶段性胜利</p>
+                            <p class="text-xs text-ice-blue-light/70 font-optima">— 白宫声明</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="text-xl font-fangzheng mb-4 text-ice-blue">短期红利</h4>
+                        <div class="space-y-4">
+                            <div class="bg-graphite/40 p-4 rounded-lg flex">
+                                <div class="mr-4 text-2xl text-ice-blue mt-1">
+                                    <i class="fa fa-plus-circle"></i>
+                                </div>
+                                <div>
+                                    <p class="text-ice-blue-light font-optima">为财政提供即时收入，缓解短期预算压力</p>
+                                </div>
+                            </div>
+                            <div class="bg-graphite/40 p-4 rounded-lg flex">
+                                <div class="mr-4 text-2xl text-ice-blue mt-1">
+                                    <i class="fa fa-plus-circle"></i>
+                                </div>
+                                <div>
+                                    <p class="text-ice-blue-light font-optima">创造政治宣传点，强化政府政策有效性形象</p>
+                                </div>
+                            </div>
+                            <div class="bg-graphite/40 p-4 rounded-lg flex">
+                                <div class="mr-4 text-2xl text-ice-blue mt-1">
+                                    <i class="fa fa-plus-circle"></i>
+                                </div>
+                                <div>
+                                    <p class="text-ice-blue-light font-optima">短期内保护部分本土产业，获得特定行业支持</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-xl font-fangzheng mb-4 text-ice-blue">结构性副作用</h4>
+                        <div class="space-y-4">
+                            <div class="bg-graphite/40 p-4 rounded-lg flex">
+                                <div class="mr-4 text-2xl text-accent-red mt-1">
+                                    <i class="fa fa-minus-circle"></i>
+                                </div>
+                                <div>
+                                    <p class="text-ice-blue-light font-optima">在国内制造经济分裂，推高消费品价格</p>
+                                </div>
+                            </div>
+                            <div class="bg-graphite/40 p-4 rounded-lg flex">
+                                <div class="mr-4 text-2xl text-accent-red mt-1">
+                                    <i class="fa fa-minus-circle"></i>
+                                </div>
+                                <div>
+                                    <p class="text-ice-blue-light font-optima">在国际合作层面引发持续性摩擦</p>
+                                </div>
+                            </div>
+                            <div class="bg-graphite/40 p-4 rounded-lg flex">
+                                <div class="mr-4 text-2xl text-accent-red mt-1">
+                                    <i class="fa fa-minus-circle"></i>
+                                </div>
+                                <div>
+                                    <p class="text-ice-blue-light font-optima">用财政幻觉掩盖制度溃败，动摇全球信任根基</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 滑动提示 -->
+     <div class="absolute top-8 right-8 text-ice-blue-light z-20 hidden md:block">
+    <i class="fa fa-hand-info-circle mr-2"></i>
+    <span class="font-optima">向右滑动</span>
+</div>
+</div>
+    
+
+<script>
+    // 滑动功能实现
+    const sliderContainer = document.getElementById('sliderContainer');
+    const indicators = document.querySelectorAll('.indicator');
+    let currentIndex = 0;
+    const totalSlides = 3;
+    
+    // 监听鼠标滑动事件
+    let startX;
+    let endX;
+    
+    sliderContainer.addEventListener('mousedown', (e) => {
+        startX = e.pageX;
+    });
+    
+    sliderContainer.addEventListener('mouseup', (e) => {
+        endX = e.pageX;
+        handleSwipe();
+    });
+    
+    // 触摸设备支持
+    sliderContainer.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].pageX;
+    });
+    
+    sliderContainer.addEventListener('touchend', (e) => {
+        endX = e.changedTouches[0].pageX;
+        handleSwipe();
+    });
+    
+    // 处理滑动逻辑
+    function handleSwipe() {
+        if (startX - endX > 50) {
+            // 向右滑动
+            nextSlide();
+        } else if (endX - startX > 50) {
+            // 向左滑动
+            prevSlide();
+        }
+    }
+    
+    // 下一张
+    function nextSlide() {
+        if (currentIndex < totalSlides - 1) {
+            currentIndex++;
+            updateSlider();
+        }
+    }
+    
+    // 上一张
+    function prevSlide() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            updateSlider();
+        }
+    }
+    
+    // 更新滑块位置
+    function updateSlider() {
+        const offset = -currentIndex * 100;
+        sliderContainer.style.transform = `translateX(${offset}%)`;
+        
+        // 更新指示器
+        indicators.forEach((indicator, index) => {
+            if (index === currentIndex) {
+                indicator.classList.add('bg-ice-blue');
+                indicator.classList.remove('bg-gray-600');
+            } else {
+                indicator.classList.remove('bg-ice-blue');
+                indicator.classList.add('bg-gray-600');
+            }
+        });
+    }
+    
+    // 点击指示器切换
+    indicators.forEach((indicator) => {
+        indicator.addEventListener('click', () => {
+            currentIndex = parseInt(indicator.dataset.index);
+            updateSlider();
+        });
+    });
+    
+    // 自动播放效果
+    let autoplayInterval;
+    
+    function startAutoplay() {
+        autoplayInterval = setInterval(() => {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateSlider();
+        }, 8000);
+    }
+    
+    function stopAutoplay() {
+        clearInterval(autoplayInterval);
+    }
+    
+    // 鼠标悬停时停止自动播放
+    sliderContainer.addEventListener('mouseenter', stopAutoplay);
+    sliderContainer.addEventListener('mouseleave', startAutoplay);
+    
+    // 启动自动播放
+    startAutoplay();
+</script>
+            
+            <!-- 误区一：成本转嫁误判 -->
+            <div class="mb-20 mt-20 scroll-mt-24" id="misconception1">
+                <div class="flex items-center mb-8">
+                    <div class="w-10 h-10 rounded-full bg-accent-red flex items-center justify-center mr-4 flex-shrink-0">
+                        <span class="font-bold">1</span>
+                    </div>
+                    <h3 class="text-[clamp(1.5rem,3vw,2rem)] font-fangzheng text-ice-blue">成本转嫁误判，幻想"他国买单"实则国内通胀失控</h3>
+                </div>
+                <!-- 成本转嫁误判：关税成本的真实承担者 -->
+<div class="space-y-8 mb-12">
+
+    <!-- 核心矛盾点 -->
+    <div class="bg-graphite/40 backdrop-blur-sm p-5 rounded-lg border border-ice-blue/10">
+        <div class="flex flex-col md:flex-row gap-4">
+            <div class="md:w-1/3 flex items-center justify-center bg-deep-blue/50 p-4 rounded">
+                <p class="text-center font-optima"><span class="text-accent-red font-bold">政府宣称</span><br>关税由对方国家支付，是对"不公平贸易"的惩罚</p>
+            </div>
+            <div class="md:w-1/3 flex items-center justify-center">
+                <i class="fa fa-arrow-right text-ice-blue-light md:rotate-90"></i>
+            </div>
+            <div class="md:w-1/3 flex items-center justify-center bg-deep-blue/50 p-4 rounded">
+                <p class="text-center font-optima"><span class="text-ice-blue font-bold">实际结果</span><br>成本由美国进口商、中间商与消费者承担</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 民生影响数据卡片 -->
+    <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-graphite/40 backdrop-blur-sm p-5 rounded-lg border border-ice-blue/10">
+            <h4 class="text-lg font-fangzheng mb-4 text-ice-blue">家庭经济压力</h4>
+            <ul class="space-y-3 text-ice-blue-light">
+                <li class="flex items-start">
+                    <i class="fa fa-dollar-sign text-accent-red mt-1 mr-2"></i>
+                    <span class="font-optima">年度实际购买力损失：2300–3800美元/家庭</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fa fa-line-chart text-accent-red mt-1 mr-2"></i>
+                    <span class="font-optima">家庭通胀压力：2.0–2.3%</span>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="bg-graphite/40 backdrop-blur-sm p-5 rounded-lg border border-ice-blue/10">
+            <h4 class="text-lg font-fangzheng mb-4 text-ice-blue">消费品价格波动</h4>
+            <ul class="space-y-3 text-ice-blue-light">
+                <li class="flex items-start">
+                    <i class="fa fa-shopping-bag text-accent-red mt-1 mr-2"></i>
+                    <span class="font-optima">服装价格：短期上涨37%，长期维持18%</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fa fa-shoe-prints text-accent-red mt-1 mr-2"></i>
+                    <span class="font-optima">鞋类价格：短期上涨39%，长期维持19%</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fa fa-mobile text-accent-red mt-1 mr-2"></i>
+                    <span class="font-optima">电子产品价格：上涨4.5%</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 宏观经济影响 -->
+    <div class="bg-graphite/40 backdrop-blur-sm p-5 rounded-lg border border-ice-blue/10">
+        <h4 class="text-lg font-fangzheng mb-4 text-ice-blue">宏观经济风险</h4>
+        <div class="flex flex-col md:flex-row gap-6">
+            <div class="flex-1">
+                <p class="text-ice-blue-light mb-3 font-optima">2025年第一季度，美国核心通胀率连续两月突破4.5%，市场出现"特朗普税"标签，直观反映关税对生活成本的推动作用。</p>
+            </div>
+            <div class="flex-1 bg-deep-blue/50 p-4 rounded flex items-center">
+                <p class="text-center text-ice-blue-light font-optima"><span class="text-2xl text-accent-red font-bold">3000亿+</span><br>生产性经济损失（边境税导致）</p>
+            </div>
+        </div>
+    </div>
+</div>
+            
+                
+                <!-- 数据可视化 -->
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-graphite/60 p-4 rounded-lg border border-ice-blue/20">
+                        <h4 class="text-lg font-fangzheng mb-4 text-center"></h4>
+                        <iframe src='https://public.flourish.studio/visualisation/24490385/embed' title='关税成本承担比例' class='flourish-embed-iframe' frameborder='0' scrolling='no' style='width:100%;height:400px;' sandbox='allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation'></iframe>
+                    </div>
+                    
+                    <div class="bg-graphite/60 p-4 rounded-lg border border-ice-blue/20">
+                        <h4 class="text-lg font-fangzheng mb-4 text-center"></h4>
+                        <iframe src='https://public.flourish.studio/visualisation/24491391/embed' title='美国家庭年度购买力损失与通胀压力' class='flourish-embed-iframe' frameborder='0' scrolling='no' style='width:100%;height:400px;' sandbox='allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation'></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 误区二：产业回流效力夸大 -->
+            <div class="mb-20 scroll-mt-24" id="misconception2">
+                <div class="flex items-center mb-8">
+                    <div class="w-10 h-10 rounded-full bg-accent-red flex items-center justify-center mr-4 flex-shrink-0">
+                        <span class="font-bold">2</span>
+                    </div>
+                    <h3 class="text-[clamp(1.5rem,3vw,2rem)] font-fangzheng text-ice-blue">产业回流效力夸大，强推制造业回归反加速外迁第三国</h3>
+                </div>
+                <!-- 制造业回流政策实效分析模块 -->
+<div class="bg-graphite/40 backdrop-blur-sm p-6 rounded-lg mb-8 border border-ice-blue/10">
+    <!-- 核心结论卡片 -->
+    <div class="bg-deep-blue/50 p-4 rounded-lg mb-6 border-l-4 border-accent-red">
+        <p class="text-silver font-medium font-optima">
+            <i class="fa fa-exclamation-circle text-accent-red mr-2"></i>
+            特朗普宣称的"高关税迫使制造业回流"与实际数据相悖，政策效果显著低于预期
+        </p>
+    </div>
+
+    <!-- 就业与制造业数据板块 -->
+    <div class="mb-6">
+        <h4 class="text-lg font-fangzheng mb-3 text-ice-blue flex items-center">
+            <i class="fa fa-bar-chart mr-2"></i>关键经济指标表现
+        </h4>
+        
+        <div class="grid md:grid-cols-2 gap-4 mb-4">
+            <!-- 制造业PMI数据卡片 -->
+            <div class="bg-deep-blue/30 p-4 rounded-lg">
+                <p class="text-ice-blue-light text-sm mb-1 font-optima">2025年第一季度制造业PMI</p>
+                <p class="text-2xl font-optima text-silver">50.2</p>
+                <p class="text-ice-blue-light text-sm mt-1 font-optima">
+                    <i class="fa fa-caret-down text-accent-red mr-1"></i>
+                    新订单指数跌破荣枯线至49.8
+                </p>
+            </div>
+            
+            <!-- 就业数据卡片 -->
+            <div class="bg-deep-blue/30 p-4 rounded-lg">
+                <p class="text-ice-blue-light text-sm mb-1 font-optima">2025年7月新增非农就业</p>
+                <p class="text-2xl font-optima text-silver">7.3万</p>
+                <p class="text-ice-blue-light text-sm mt-1 font-optima">
+                    <i class="fa fa-caret-down text-accent-red mr-1"></i>
+                    低于预期10.4万，是近年最疲弱就业数据之一
+                </p>
+            </div>
+        </div>
+        
+        <ul class="space-y-2 text-ice-blue-light pl-6 font-optima">
+            <li class="flex items-start">
+                <i class="fa fa-minus-circle text-accent-red mt-1 mr-2"></i>
+                <span>制造业岗位净流失11.5万，7月单月减少1.1万（连续三月下降）</span>
+            </li>
+            <li class="flex items-start">
+                <i class="fa fa-minus-circle text-accent-red mt-1 mr-2"></i>
+                <span>5-6月新增就业数据下修25.8万，合计"缩水"88%</span>
+            </li>
+            <li class="flex items-start">
+                <i class="fa fa-minus-circle text-accent-red mt-1 mr-2"></i>
+                <span>科技行业招聘冻结与裁员增加，年轻劳动力受冲击显著</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- 企业迁移与供应链影响板块 -->
+    <div class="mb-6">
+        <h4 class="text-lg font-fangzheng mb-3 text-ice-blue flex items-center">
+            <i class="fa fa-industry mr-2"></i>企业应对与供应链重构
+        </h4>
+        
+        <p class="text-ice-blue-light mb-4 text-justify font-optima">
+            关税仅推高进口成本，未解决美国制造业核心短板（劳动力缺口、供应链脆弱），导致企业转向迂回迁移策略，美国制造商将生产线迁至低关税国。
+        </p>
+        
+        <!-- 转口贸易数据卡片 -->
+        <div class="bg-deep-blue/30 p-4 rounded-lg mb-4">
+            <h5 class="text-ice-blue mb-2 font-optima">越南转口贸易数据（2025年）</h5>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <p class="text-ice-blue-light text-sm mb-1 font-optima">对美出口额</p>
+                    <p class="text-xl font-optima text-silver">1320亿美元</p>
+                </div>
+                <div>
+                    <p class="text-ice-blue-light text-sm mb-1 font-optima">对华进口额</p>
+                    <p class="text-xl font-optima text-silver">1740亿美元</p>
+                    <p class="text-ice-blue-light text-xs mt-1 font-optima">
+                        <i class="fa fa-caret-up text-ice-blue mr-1"></i>
+                        同比增长24%（2025年2月以来）
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+
+    <!-- 政策反噬效应板块 -->
+    <div>
+        <h4 class="text-lg font-fangzheng mb-3 text-ice-blue flex items-center">
+            <i class="fa fa-exclamation-triangle mr-2"></i>政策反噬效应
+        </h4>
+        
+        <p class="text-ice-blue-light text-justify font-optima">
+            但与此同时，美国始终未放弃对越南等低税且转运迹象明显的国家以及美加墨自由贸易区内部施加关税，一定程度上封堵美国企业外迁路径，反而加剧供应链混乱。
+        </p>
+    </div>
+</div>
+</div>
+                
+                <!-- 数据可视化 -->
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-graphite/60 p-4 rounded-lg border border-ice-blue/20">
+                        <h4 class="text-lg font-fangzheng mb-4 text-center"></h4>
+                        <iframe src='https://public.flourish.studio/visualisation/24451221/embed' title='美国制造业PMI变化' class='flourish-embed-iframe' frameborder='0' scrolling='no' style='width:100%;height:300px;' sandbox='allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation'></iframe>
+                    </div>
+                    
+                    <div class="bg-graphite/60 p-4 rounded-lg border border-ice-blue/20">
+                        <h4 class="text-lg font-fangzheng mb-4 text-center"></h4>
+                        <iframe src='https://public.flourish.studio/visualisation/24453021/embed' title='越南对美出口与对华进口' class='flourish-embed-iframe' frameborder='0' scrolling='no' style='width:100%;height:300px;' sandbox='allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation'></iframe>
+                    </div>
+                    
+                    <div class="bg-graphite/60 p-4 rounded-lg border border-ice-blue/20">
+                        <h4 class="text-lg font-fangzheng mb-4 text-center"></h4>
+                        <iframe src='https://public.flourish.studio/visualisation/24453537/embed' title='越南转口贸易增长行业' class='flourish-embed-iframe' frameborder='0' scrolling='no' style='width:100%;height:300px;' sandbox='allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation'></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 误区三：战略边界混淆 -->
+            <div class="scroll-mt-24" id="misconception3">
+                <div class="flex items-center mb-8">
+                    <div class="w-10 h-10 rounded-full bg-accent-red flex items-center justify-center mr-4 flex-shrink-0">
+                        <span class="font-bold">3</span>
+                    </div>
+                    <h3 class="text-[clamp(1.5rem,3vw,2rem)] font-fangzheng text-ice-blue">战略边界混淆，滥用关税万能论致使全球系统性反制</h3>
+                </div>
+                <!-- 关税政策的战略延伸与反噬 -->
+<div class="bg-graphite/40 backdrop-blur-sm p-6 rounded-lg mb-8 border border-ice-blue/10">
+        <!-- 战略延伸维度 -->
+        <div class="bg-deep-blue/30 p-5 rounded-lg">
+            <h5 class="text-lg font-fangzheng mb-4 text-ice-blue-light">关税功能的战略扩张</h5>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="flex items-start">
+                    <div class="w-10 h-10 rounded-full bg-ice-blue/20 flex items-center justify-center mt-1 mr-4 flex-shrink-0">
+                        <i class="fa fa-arrows-alt text-ice-blue"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-ice-blue mb-2 font-fangzheng">应用领域延伸</h6>
+                        <p class=" text-ice-blue-light font-optima">从财政收入、产业保护，扩展至技术封锁与地缘竞争</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <div class="w-10 h-10 rounded-full bg-ice-blue/20 flex items-center justify-center mt-1 mr-4 flex-shrink-0">
+                        <i class="fa fa-bullseye text-ice-blue"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-ice-blue mb-2 font-fangzheng">核心目标</h6>
+                        <p class=" text-ice-blue-light font-optima">同时解决贸易赤字、技术脱钩及霸权复兴多重任务</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 内在矛盾与反噬 -->
+        <div class="bg-deep-blue/30 p-5 rounded-lg">
+            <h5 class="text-lg font-fangzheng mb-4 text-ice-blue-light">政策矛盾与实践反噬</h5>
+            <ul class="space-y-3 text-ice-blue-light">
+                <li class="flex items-start">
+                    <i class="fa fa-exclamation-circle text-accent-red mt-1 mr-3"></i>
+                    <span class=" font-optima">短期财政增收与长期产业成本上升形成对冲</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fa fa-exclamation-circle text-accent-red mt-1 mr-3"></i>
+                    <span class=" font-optima">盟友政治信任受损削弱国际合作基础</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fa fa-exclamation-circle text-accent-red mt-1 mr-3"></i>
+                    <span class="font-optima">"关税万能论"未能构建可持续竞争优势</span>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 关键博弈案例 -->
+        <div class="bg-deep-blue/30 p-5 rounded-lg">
+            <h5 class="text-lg font-fangzheng mb-4 text-ice-blue-light">关键博弈案例</h5>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-deep-blue/40 p-4 rounded">
+                    <h6 class="text-ice-blue mb-2 font-fangzheng">对华博弈</h6>
+                    <p class=" text-ice-blue-light font-optima">面对系统性应对，必须保全特朗普本人为构建国内利益集团的首要目的而战略收缩</p>
+                </div>
+                <div class="bg-deep-blue/40 p-4 rounded">
+                    <h6 class="text-ice-blue mb-2 font-fangzheng">对欧博弈</h6>
+                    <p class=" text-ice-blue-light font-optima">在试图以关税绑架欧盟能源与政治倾向时，欧盟对共和党票仓的精准打击也使得双方“拉锯战”反复。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+              
+                <!-- 数据可视化 -->
+                <div class="bg-graphite/60 p-4 rounded-lg border border-ice-blue/20 mb-8">
+                    <h4 class="text-lg font-fangzheng mb-4 text-center"></h4>
+                    <iframe src='https://public.flourish.studio/visualisation/24457711/embed' title='全球对美关税反制措施分布' class='flourish-embed-iframe' frameborder='0' scrolling='no' style='width:100%;height:500px;' sandbox='allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation'></iframe>
+                </div>
+                
+                <!-- 反制影响分析 -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-graphite/40 p-5 rounded-lg border border-ice-blue/10">
+                        <h5 class="font-fangzheng text-lg mb-1 flex items-center">
+                            <i class="fa fa-globe text-ice-blue mr-2"></i>
+                            盟友信任赤字扩大
+                        </h5>
+                        <p class="text-ice-blue-light font-optima">关税武器化导致美国与传统盟友关系紧张，欧盟、加拿大等均已建立针对性反制机制，跨大西洋合作基础受到侵蚀。</p>
+                    </div>
+                    
+                    <div class="bg-graphite/40 p-5 rounded-lg border border-ice-blue/10">
+                        <h5 class="font-fangzheng text-lg mb-1 flex items-center">
+                            <i class="fa fa-random text-ice-blue mr-2"></i>
+                            全球供应链重构加速
+                        </h5>
+                        <p class="text-ice-blue-light font-optima">各国为规避关税风险，加速构建区域化供应链，削弱了美国在全球产业链中的核心地位。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<div class="max-w-4xl mx-auto bg-transparent p-2 table-shadow mt-0 ">
+    <h3 class="text-2xl font-fangzheng text-center mb-6 text-silver">各国/地区对美国的反制措施</h3>
+</div>
+   <table class="retaliation-table font-optima">
+  <thead>
+    <tr>
+      <th>国家/地区</th>
+      <th>反制措施</th>
+      <th>生效/宣布日期</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>加拿大</td>
+      <td>
+        对约208亿美元美国商品加征25%报复性关税；随后于3月13日扩展至另156亿美元商品
+      </td>
+      <td>
+        2025年3月4日<br>
+        2025年3月13日
+      </td>
+    </tr>
+    <tr>
+      <td>中国</td>
+      <td>
+        （1）对美国液化天然气和煤炭加征15%，对原油和农业机械加征10%；<br>
+        （2）对美国产肉类及农产品进口10-15%关税，并暂停进口美国木材；<br>
+        （3）针对绝大多数美国产品恢复并提升关税基线（最高至125%），后达成90天阶段性降至10%安排
+      </td>
+      <td>
+        2025年2月4日<br>
+        2025年3月10日<br>
+        2025年4月10日
+      </td>
+    </tr>
+    <tr>
+      <td>欧盟</td>
+      <td>
+        （1）批准针对约180亿欧元美国产品的报复性关税措施；<br>
+        （2）成员国通过价值930亿欧元美国商品"清单"；若谈判失败，将于8月7日正式实施<br>
+        （3）与美国达成缓和协议后，2025年8月4日，欧盟决定暂停上述两轮反制关税措施，为期6个月
+      </td>
+      <td>
+        2025年4月9日<br>
+        2025年7月24日<br>
+        2025年8月4日
+      </td>
+    </tr>
+    <tr>
+      <td>墨西哥</td>
+      <td>
+       将实施报复性关税和非关税措施 
+      </td>
+      <td>
+        2025年2月1日宣布，未实行
+      </td>
+    </tr>
+    <tr>
+      <td>巴西</td>
+      <td>
+        总统卢拉表示，如果美国继续加征关税，将对美国产品征收最高50%关税
+      </td>
+      <td>
+        2025年7月10日(威胁)
+      </td>
+    </tr>
+     <tr>
+      <td>印度</td>
+      <td>
+    提高美国产品关税（多为加征农产品、化工及部分机械关税）
+      </td>
+      <td>
+        2025年8月7日宣布
+      </td>
+    </tr>
+    <tr>
+      <td>瑞士</td>
+      <td>
+    宣布将考虑提高对美部分高端制造品及奢侈品的关税
+      </td>
+      <td>
+        2025年8月7日
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<style>
+.retaliation-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  background: transparent;
+  color: white;
+}
+
+.retaliation-table th,
+.retaliation-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.retaliation-table th {
+  background-color: rgba(255, 255, 255, 0.1);
+  font-weight: bold;
+}
+
+.retaliation-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .retaliation-table th,
+  .retaliation-table td {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+}
+</style>
+
+<div class="bg-graphite/40 p-5 rounded-lg border border-ice-blue/10 mt-8">
+                        <p class="text-ice-blue-light mb-4 font-optima">在特朗普向外传达的观点里，美国在与他国贸易中处于逆差境地，因此需要用关税“惩罚”从美国获益的国家，从而保护本国产业，为本国产业发展提供条件。</p>
+                   <p class="text-ice-blue-light font-optima">但华尔街日报编委会指出，“大而美”法案正在破坏经济情绪，其负面影响终将波及美国自身。种种事实表明，这场广泛的征税行动非但未能实现初衷，反而在经济和政治层面上更深一步地撕裂了美国社会。</p>
+                    </div> 
+</section>
+
+
+
+  <!-- 第四部分：结语 -->
+<section id="part4" class="py-20 relative bg-gradient-tech">
+    <div class="container mx-auto px-4">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-fangzheng mb-4">第四部分：结语</h2>
+                <div class="w-24 h-1 bg-ice-blue mx-auto rounded-full"></div>
+            </div>
+        
+            <!-- 引言卡片 -->
+            <div class="bg-graphite/60 backdrop-blur-sm p-8 rounded-lg border border-ice-blue/20 mb-12 relative overflow-hidden">
+                
+                <div class="absolute -right-10 -top-10 w-40 h-40 bg-ice-blue/10 rounded-full"></div>
+                <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-accent-red/10 rounded-full"></div>
+                
+                <p class="text-lg relative z-10 font-optima">
+                    综观特朗普关税政策的多重意图及各地成效，其底层逻辑并非经济理性，而是政治算计与意识形态动员。关税被赋予超越经济功能的象征意义——既是"美国优先"的延伸，也是挑战全球多边秩序的政治武器。
+                </p>
+            </div> 
+            <!-- 短期与长期影响对比 -->
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <div class="bg-graphite/40 p-6 rounded-lg border border-ice-blue/10 hover:border-ice-blue transition-all duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-ice-blue/20 flex items-center justify-center mr-4">
+                            <i class="fa fa-clock-o text-ice-blue text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-fangzheng">短期效应</h3>
+                    </div>
+                    <p class="text-ice-blue-light font-optima">
+                        这种做法营造出政策主动权与主权感的幻象，迎合国内民粹的情绪需求。
+                    </p>
+                </div>
+                
+                <div class="bg-graphite/40 p-6 rounded-lg border border-ice-blue/10 hover:border-accent-red transition-all duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-accent-red/20 flex items-center justify-center mr-4">
+                            <i class="fa fa-line-chart text-accent-red text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-fangzheng">长期影响</h3>
+                    </div>
+                    <p class="text-ice-blue-light font-optima">
+                        破坏制度信任，加速产业链脱钩，并推动各国走向规则之外的对抗，最终让美国陷入制度孤岛。
+                    </p>
+                </div>
+       </div>
+            
+            <!-- 中国应对策略 -->
+            <div class="mb-16">
+    <h3 class="text-[clamp(1.5rem,3vw,2rem)] font-fangzheng mb-8 text-ice-blue">对华应对之道</h3>
+    
+    <div class="bg-graphite/60 p-6 rounded-lg border border-ice-blue/20 mb-8 relative overflow-hidden">
+        <!-- 背景装饰元素 -->
+        <div class="absolute -left-10 top-1/4 w-40 h-40 bg-ice-blue/10 rounded-full"></div>
+        
+        <!-- 左图右文布局容器 -->
+        <div class="flex flex-col md:flex-row gap-8 relative z-10">
+            <!-- 左侧图片 -->
+            <div class="md:w-2/5 rounded-lg overflow-hidden border border-ice-blue/30">
+                <img src="CqgNOl1lKc6AdLXWAAAAAAAAAAA074.3113x2334 (1).jpg" alt="中国应对关税政策的战略布局" class="w-full h-full object-cover">
+            </div>
+            
+            <!-- 右侧文本内容 -->
+            <div class="md:w-3/5">
+                <p class="mt-6 mb-6 font-optima text-lg">
+                    美方极限施压无须引发恐慌，中国经济韧性依然稳固，但也暴露出产业链部分环节仍需补强。
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-deep-blue/50 p-5 rounded-lg border-l-4 border-ice-blue hover:border-ice-blue/80 transition-all duration-300">
+                        <h4 class="font-fangzheng text-lg mb-3">深化国际合作</h4>
+                        <p class="text-ice-blue-light text-sm font-optima">
+                            加快与东南亚、"一带一路"沿线等深化制造与供应链合作
+                        </p>
+                    </div>
+                    
+                    <div class="bg-deep-blue/50 p-5 rounded-lg border-l-4 border-ice-blue hover:border-ice-blue/80 transition-all duration-300">
+                        <h4 class="font-fangzheng text-lg mb-3">多边平台反制</h4>
+                        <p class="text-ice-blue-light text-sm font-optima">
+                            通过G20等多边平台依法反制单边霸凌
+                        </p>
+                    </div>
+                    
+                    <div class="bg-deep-blue/50 p-5 rounded-lg border-l-4 border-ice-blue hover:border-ice-blue/80 transition-all duration-300">
+                        <h4 class="font-fangzheng text-lg mb-3">社会基础筑牢</h4>
+                        <p class="text-ice-blue-light text-sm font-optima">
+                            公众理性消费、支持本土创新，筑牢抵御外部风险的社会基础
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+            <!-- 历史启示与未来展望 -->
+                <div class="bg-gradient-to-r from-graphite/80 to-deep-blue/80 p-8 rounded-lg border border-ice-blue/30 relative">
+                    <!-- 装饰图形 -->
+                    <div class="absolute -bottom-10 -left-10 w-60 h-60 rounded-full bg-ice-blue/5 blur-3xl"></div>
+                    
+                    <div class="flex flex-col md:flex-row gap-8 items-center relative z-10">
+                        <div class="md:w-2/3">
+                            <h3 class="text-xl font-fangzheng mb-6 text-ice-blue">历史启示与未来展望</h3>
+                            <p class="mb-6 font-optima leading-relaxed">
+                                历史早已证明：唯有回归多边协商，以国际合作为基础构建公平关税体系，才能修复被单边主义破坏的全球贸易网络。在全球产业链深度互联的时代，任何背离互利原则的政策，最终都将成为反噬自身的利刃。
+                            </p>
+                        </div>
+                        
+                        <div class="md:w-1/3">
+                            <div class="bg-deep-blue/70 p-6 rounded-lg border border-ice-blue/20 text-center">
+                                <i class="fa fa-balance-scale text-5xl text-ice-blue mb-4 float-animation"></i>
+                                <p class="font-fangzheng italic text-ice-blue-light">
+                                    "贸易的本质不是零和博弈，而是互利共赢"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+</section> 
+
+
+
+                    
+    <!-- JavaScript -->
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 导航菜单切换
+            const menuToggle = document.getElementById('menuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // 点击移动端菜单项后关闭菜单
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+            
+            // 滚动进度条
+            const scrollProgress = document.getElementById('scrollProgress');
+            window.addEventListener('scroll', function() {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                scrollProgress.style.width = scrolled + '%';
+                
+                // 导航栏滚动效果
+                const navbar = document.getElementById('navbar');
+                if (winScroll > 50) {
+                    navbar.classList.add('py-2', 'shadow-lg');
+                    navbar.classList.remove('py-4');
+                } else {
+                    navbar.classList.add('py-4');
+                    navbar.classList.remove('py-2', 'shadow-lg');
+                }
+                
+                // 滚动动画
+                const animateElements = document.querySelectorAll('.timeline-item, .tariff-purpose-item, .threat-node, .eu-node');
+                animateElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('opacity-100', 'translate-y-0');
+                        element.classList.remove('opacity-0', 'translate-y-4');
+                    }
+                });
+            });
+            
+            // 初始化动画元素状态
+            const animateElements = document.querySelectorAll('.timeline-item, .tariff-purpose-item, .threat-node, .eu-node');
+            animateElements.forEach(element => {
+                element.classList.add('transition-transform-opacity', 'duration-700', 'opacity-0', 'translate-y-4');
+            });
+            
+            // 触发一次滚动事件以初始化可见元素
+            window.dispatchEvent(new Event('scroll'));
+            
+            // 场景卡片弹窗
+            const sceneCards = document.querySelectorAll('.scene-card');
+            const sceneModal = document.getElementById('sceneModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            const closeModal = document.getElementById('closeModal');
+            const confirmModal = document.getElementById('confirmModal');
+            
+            sceneCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const title = this.querySelector('h3').textContent;
+                    const info = this.getAttribute('data-info');
+                    
+                    modalTitle.textContent = title;
+                    modalContent.textContent = info;
+                    sceneModal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            function closeModalFunc() {
+                sceneModal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+            
+            closeModal.addEventListener('click', closeModalFunc);
+            confirmModal.addEventListener('click', closeModalFunc);
+            
+            // 点击模态框外部关闭
+            sceneModal.addEventListener('click', function(e) {
+                if (e.target === sceneModal) {
+                    closeModalFunc();
+                }
+            });
+            
+            // 时间轴节点弹窗
+            const timelineNodes = document.querySelectorAll('.timeline-node');
+            timelineNodes.forEach(node => {
+                node.addEventListener('click', function() {
+                    const title = this.querySelector('h4').textContent;
+                    const info = this.getAttribute('data-info');
+                    
+                    modalTitle.textContent = title;
+                    modalContent.textContent = info;
+                    sceneModal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // 绘制贸易路线轨迹
+            const tradePaths = document.getElementById('tradePaths');
+            createTradePaths();
+            
+            // 初始化三大基本目的图表
+            initTariffPurposesChart();
+            
+            // 初始化北美贸易影响图表
+            initNaftaChart();
+            
+            // 关税模拟器
+            const tariffForm = document.getElementById('tariffSimulatorForm');
+            tariffForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                calculateTariff();
+            });
+        });
+        
+        // 创建贸易路线轨迹
+        function createTradePaths() {
+            const svgNS = "http://www.w3.org/2000/svg";
+            const svg = document.createElementNS(svgNS, "svg");
+            svg.setAttribute("width", "100%");
+            svg.setAttribute("height", "100%");
+            svg.setAttribute("viewBox", "0 0 1000 600");
+            tradePaths.appendChild(svg);
+            
+            // 定义几条路径
+            const paths = [
+                "M100,300 Q300,100 500,250 T900,200",
+                "M150,150 Q400,350 600,100 T850,350",
+                "M50,400 Q500,500 900,450",
+                "M200,500 Q300,300 700,400 T950,100",
+                "M100,100 Q600,200 800,500"
+            ];
+            
+            // 创建路径元素
+            paths.forEach((d, index) => {
+                const path = document.createElementNS(svgNS, "path");
+                path.setAttribute("d", d);
+                path.setAttribute("class", "trade-path");
+                path.style.animationDelay = `${index * 2}s`;
+                path.classList.add("flow-animation");
+                svg.appendChild(path);
+            });
+            
+            // 添加互动效果 - 鼠标移动影响路径
+            let mouseX = 0;
+            let mouseY = 0;
+            
+            document.addEventListener('mousemove', function(e) {
+                const rect = svg.getBoundingClientRect();
+                mouseX = e.clientX - rect.left;
+                mouseY = e.clientY - rect.top;
+            });
+            
+            // 轻微扰动路径
+            function animatePaths() {
+                const pathElements = svg.querySelectorAll('path');
+                pathElements.forEach((path, index) => {
+                    const baseD = paths[index];
+                    // 基于鼠标位置计算微小偏移
+                    const offsetX = Math.sin(Date.now() * 0.001 + index) * 5 + (mouseX / 100);
+                    const offsetY = Math.cos(Date.now() * 0.001 + index) * 5 + (mouseY / 100);
+                    
+                    // 简单处理路径，添加偏移
+                    let newD = baseD.replace(/(\d+),(\d+)/g, (match, x, y) => {
+                        return `${parseInt(x) + offsetX},${parseInt(y) + offsetY}`;
+                    });
+                    
+                    path.setAttribute('d', newD);
+                });
+                requestAnimationFrame(animatePaths);
+            }
+            
+            animatePaths();
+        }
+        
+        // 初始化关税目的图表
+       
+        
+        // 初始化北美贸易影响图表
+        function initNaftaChart() {
+            const ctx = document.getElementById('naftaChart').getContext('2d');
+            
+            const chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['2024 Q1', '2024 Q2', '2024 Q3', '2024 Q4', '2025 Q1', '2025 Q2', '2025 Q3'],
+                    datasets: [
+                        {
+                            label: '美国进口额',
+                            data: [120, 115, 110, 105, 90, 85, 80],
+                            borderColor: '#60A5FA',
+                            backgroundColor: 'rgba(96, 165, 250, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: '加拿大出口额',
+                            data: [80, 78, 75, 60, 55, 50, 48],
+                            borderColor: '#94A3B8',
+                            backgroundColor: 'rgba(148, 163, 184, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: '墨西哥出口额',
+                            data: [90, 85, 82, 70, 65, 62, 60],
+                            borderColor: '#F87171',
+                            backgroundColor: 'rgba(248, 113, 113, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#F8FAFC',
+                                padding: 20
+                            }
+                        },
+                        annotation: {
+                            annotations: {
+                                line1: {
+                                    type: 'line',
+                                    xMin: 3,
+                                    xMax: 3,
+                                    borderColor: '#F87171',
+                                    borderWidth: 2,
+                                    borderDash: [6, 6],
+                                    label: {
+                                        content: '2025年关税政策实施',
+                                        enabled: true,
+                                        position: 'start'
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                color: 'rgba(148, 163, 184, 0.1)'
+                            },
+                            ticks: {
+                                color: '#94A3B8'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: '贸易额（十亿美元）',
+                                color: '#F8FAFC'
+                            },
+                            grid: {
+                                color: 'rgba(148, 163, 184, 0.1)'
+                            },
+                            ticks: {
+                                color: '#94A3B8'
+                            }
+                        }
+                    },
+                    interaction: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    animation: {
+                        duration: 2000
+                    }
+                }
+            });
+        }
+        
+        // 计算关税影响
+        function calculateTariff() {
+            const productType = document.getElementById('productType');
+            const country = document.getElementById('country');
+            const originalPrice = document.getElementById('originalPrice');
+            const resultSection = document.getElementById('simulatorResult');
+            
+            // 验证输入
+            if (!productType.value || !country.value || !originalPrice.value) {
+                alert('请填写所有字段');
+                return;
+            }
+            
+            // 获取税率
+            let baseRate = parseFloat(productType.options[productType.selectedIndex].getAttribute('data-rate'));
+            
+            // 根据国家调整税率
+            if (country.value === 'other') {
+                baseRate = Math.max(5, baseRate * 0.7); // 其他国家税率较低
+            } else if (country.value === 'canada' || country.value === 'mexico') {
+                baseRate = Math.max(5, baseRate * 0.5); // 北美国家税率较低
+            }
+            
+            // 计算结果
+            const price = parseFloat(originalPrice.value);
+            const tariffAmount = price * (baseRate / 100);
+            const totalPrice = price + tariffAmount;
+            
+            // 显示结果
+            document.getElementById('resultOriginalPrice').textContent = `$${price.toFixed(2)}`;
+            document.getElementById('resultTariffRate').textContent = `${baseRate.toFixed(1)}%`;
+            document.getElementById('resultTariffAmount').textContent = `$${tariffAmount.toFixed(2)}`;
+            document.getElementById('resultTotalPrice').textContent = `$${totalPrice.toFixed(2)}`;
+            
+            // 设置成本转嫁路径说明
+            let pathText = '';
+            if (productType.value === 'semiconductor' || productType.value === 'graphite') {
+                pathText = '高科技产品关税通常会导致供应链成本上升，约80%的关税成本最终会转嫁给消费者，导致终端产品价格上涨。';
+            } else if (productType.value === 'electric-vehicle' || productType.value === 'steel') {
+                pathText = '汽车和钢铁产品关税会在制造商和经销商之间分摊，约60-70%的成本会转嫁给消费者。';
+            } else {
+                pathText = '普通商品关税通常由进口商和零售商共同承担，约50%的成本会转嫁给消费者。';
+            }
+            document.getElementById('resultPath').textContent = pathText;
+            
+            // 显示结果区域
+            resultSection.classList.remove('hidden');
+            
+            // 添加动画效果
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            resultSection.classList.add('animate-pulse');
+            setTimeout(() => {
+                resultSection.classList.remove('animate-pulse');
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
